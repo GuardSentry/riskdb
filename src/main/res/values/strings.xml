@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Neon Shield</string>
+    <string name="accessibility_desc">Neon Shield 需要监听音量键事件，以便在锁机病毒全屏时通过三连击音量键触发紧急救援窗口。仅用于触发防护功能，不收集任何输入内容。</string>
+    <string name="channel_name">Neon Shield 守护服务</string>
+    <string name="channel_desc">保持后台防护运行</string>
+</resources>

@@ -1,0 +1,29 @@
+{
+  "version": 2026112801,
+  "updated_at": "2026-11-28 21:50",
+  "note": "Neon Shield 风险特征库 —— 只存特征元数据，不含任何恶意程序样本",
+  "entries": [
+    {
+      "id": "VIR-0001",
+      "package": "com.example.fake.lock",
+      "name": "示例锁机木马",
+      "category": "锁机木马",
+      "risk": "高危",
+      "score": 100,
+      "desc": "伪装成系统更新，启动后锁定屏幕并要求支付解锁费",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-28"
+    },
+    {
+      "id": "VIR-0002",
+      "package": "com.example.ad.push",
+      "name": "示例广告木马",
+      "category": "恶意广告",
+      "risk": "中危",
+      "score": 65,
+      "desc": "后台频繁弹出全屏广告，诱导安装未知应用",
+      "advice": "建议卸载",
+      "added_at": "2026-11-28"
+    }
+  ]
+}
