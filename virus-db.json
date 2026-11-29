@@ -1,31 +1,35 @@
 {
   "schema": "neon-shield-threat-intel/v2",
-  "version": 2026112902,
-  "updated_at": "2026-11-29 08:40",
-  "note": "Neon Shield 威胁情报库 v2。核心字段供 App 解析，扩展字段（家族/IOC/行为/处置等）供人工研判与后续升级使用。仅存特征元数据，不含任何恶意样本。所有包名为 com.example.* 演示保留域名（RFC 2606），不会误伤真实应用。",
-  "risk_levels": {
-    "极高": "90-100 · 建议立即处置",
-    "高危": "75-89 · 建议尽快卸载",
-    "中危": "50-74 · 建议卸载",
-    "低危": "1-49 · 观察或按需处理"
-  },
+  "version": 2026112905,
+  "updated_at": "2026-11-29 14:45",
+  "note": "Neon Shield 威胁情报库 v2。由 tools/build_db.py 从 db/entries.json 生成，手改本文件后必须重新签名（App 端验签不过会拒载）。仅存特征元数据，不含样本。",
   "statistics": {
-    "total": 14,
+    "total": 79,
     "by_risk": {
-      "极高": 4,
-      "高危": 5,
-      "中危": 5,
+      "极高": 23,
+      "高危": 36,
+      "中危": 20,
       "低危": 0
     },
     "by_category": {
-      "远控木马": 2,
-      "锁机勒索": 1,
-      "隐私窃取": 3,
-      "恶意广告": 2,
-      "钓鱼欺诈": 3,
-      "静默下载": 1,
-      "短信劫持": 1,
-      "伪装系统": 1
+      "仿冒应用": 4,
+      "伪装系统": 5,
+      "供应链投毒": 2,
+      "假工具": 4,
+      "后门程序": 3,
+      "恶意广告": 7,
+      "挖矿木马": 3,
+      "提权利用": 2,
+      "无障碍滥用": 3,
+      "短信劫持": 5,
+      "订阅扣费": 3,
+      "远控木马": 6,
+      "钓鱼欺诈": 7,
+      "银行木马": 4,
+      "锁机勒索": 5,
+      "间谍跟踪": 4,
+      "隐私窃取": 8,
+      "静默下载": 4
     },
     "max_score": 100
   },
@@ -102,7 +106,8 @@
         ],
         "network": [
           "ads.example-cdn.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "悬浮窗 + 安装未知应用权限组合",
       "impact": "耗电、流量消耗、引入二次风险",
@@ -146,7 +151,8 @@
         ],
         "network": [
           "api.collect.example.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "短信权限 + 陌生域名上传行为",
       "impact": "账号被盗、验证码泄露、隐私外泄",
@@ -189,7 +195,8 @@
         ],
         "network": [
           "update.fake.example.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "名称含 update/system + 无障碍权限",
       "impact": "权限被滥用、安装恶意软件",
@@ -232,7 +239,8 @@
         ],
         "network": [
           "dl.example-app.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "安装权限 + 自启动 + 未知来源下载",
       "impact": "流量消耗、引入未知应用",
@@ -276,7 +284,8 @@
         ],
         "network": [
           "c2.rat.example.test:4444"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "无障碍权限 + 长连接 C2 + 截屏行为",
       "impact": "设备被完全控制、数据大规模泄露",
@@ -319,7 +328,8 @@
         ],
         "network": [
           "gift.phish.example.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "诱导表单 + 敏感信息收集",
       "impact": "身份信息泄露、财产损失",
@@ -362,7 +372,8 @@
         ],
         "network": [
           "sync.privacy.example.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "通讯录+定位权限组合 + 伪装工具名",
       "impact": "大规模隐私泄露、精准诈骗风险",
@@ -406,7 +417,8 @@
         ],
         "network": [
           "bank.secure.example.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "悬浮窗 + 通知读取 + 银行类名称",
       "impact": "银行账户被盗、资金损失",
@@ -448,7 +460,8 @@
         ],
         "network": [
           "pay.fakeav.example.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "恐吓式弹窗 + 付费引导",
       "impact": "财产损失、误导用户",
@@ -490,7 +503,8 @@
         ],
         "network": [
           "sms.hijack.example.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "默认短信应用 + 异常转发",
       "impact": "验证码泄露、账号被盗",
@@ -532,7 +546,8 @@
         ],
         "network": [
           "pool.miner.example.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "持续高 CPU + 矿池连接",
       "impact": "发热、耗电、硬件损耗",
@@ -573,7 +588,8 @@
         ],
         "network": [
           "shell.backdoor.example.test:8080"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "异常端口监听 + 自启动 + 远控连接",
       "impact": "设备被完全控制",
@@ -617,7 +633,8 @@
         ],
         "network": [
           "track.spy.example.test"
-        ]
+        ],
+        "file_hints": []
       },
       "detection": "定位+通话权限 + 持续后台上传",
       "impact": "行踪泄露、隐私侵犯",
@@ -633,10 +650,3096 @@
       ],
       "first_seen": "2026-11-26",
       "signature": "SHA256:0a9b...示例"
+    },
+    {
+      "id": "VIR-0015",
+      "package": "com.example.lock.screen.premium",
+      "name": "高级锁屏勒索",
+      "category": "锁机勒索",
+      "risk": "极高",
+      "score": 100,
+      "desc": "伪装成高清壁纸，启动后立刻全屏锁定并倒计时索要解锁费",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "LockPremium",
+      "severity": "S1",
+      "confidence": 96,
+      "behavior": [
+        "申请设备管理器",
+        "置顶全屏锁屏",
+        "禁用返回键",
+        "索要解锁费"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_DEVICE_ADMIN",
+          "SYSTEM_ALERT_WINDOW",
+          "DISABLE_KEYGUARD"
+        ],
+        "network": [
+          "premium.lock-pay.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.lock"
+        ]
+      },
+      "detection": "包名匹配 + 申请设备管理器",
+      "impact": "设备被锁死、文件被加密，往往伴随勒索要挟",
+      "remediation": [
+        "进入安全模式重启设备",
+        "在系统设置中取消设备管理器权限",
+        "卸载可疑应用",
+        "从备份恢复被加密的文件"
+      ],
+      "tags": [
+        "ransomware",
+        "device-admin",
+        "overlay"
+      ],
+      "first_seen": "2026-11-202",
+      "signature": "SHA256:65cc1c95eff6b357…(示例)"
+    },
+    {
+      "id": "VIR-0016",
+      "package": "com.example.ransom.crypto",
+      "name": "文件加密勒索",
+      "category": "锁机勒索",
+      "risk": "极高",
+      "score": 99,
+      "desc": "遍历外部存储加密文档与照片，留下赎金说明文件",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "CryptLocker",
+      "severity": "S1",
+      "confidence": 95,
+      "behavior": [
+        "遍历存储目录",
+        "AES 加密文件",
+        "写入赎金说明",
+        "隐藏应用图标"
+      ],
+      "indicators": {
+        "permissions": [
+          "MANAGE_EXTERNAL_STORAGE",
+          "READ_EXTERNAL_STORAGE",
+          "WRITE_EXTERNAL_STORAGE"
+        ],
+        "network": [
+          "crypto.lock-pay.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.lock"
+        ]
+      },
+      "detection": "包名匹配 + 遍历存储目录",
+      "impact": "设备被锁死、文件被加密，往往伴随勒索要挟",
+      "remediation": [
+        "进入安全模式重启设备",
+        "在系统设置中取消设备管理器权限",
+        "卸载可疑应用",
+        "从备份恢复被加密的文件"
+      ],
+      "tags": [
+        "ransomware",
+        "file-crypt",
+        "hidden-icon"
+      ],
+      "first_seen": "2026-11-201",
+      "signature": "SHA256:2bb5f88e4941f98c…(示例)"
+    },
+    {
+      "id": "VIR-0017",
+      "package": "com.example.lock.pattern",
+      "name": "图案锁劫持",
+      "category": "锁机勒索",
+      "risk": "极高",
+      "score": 94,
+      "desc": "替换系统锁屏界面，记录并劫持用户解锁图案",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "PatternLock",
+      "severity": "S1",
+      "confidence": 91,
+      "behavior": [
+        "注入锁屏界面",
+        "记录解锁图案",
+        "拒绝错误提示",
+        "上传图案数据"
+      ],
+      "indicators": {
+        "permissions": [
+          "SYSTEM_ALERT_WINDOW",
+          "DISABLE_KEYGUARD",
+          "READ_PHONE_STATE"
+        ],
+        "network": [
+          "pattern.lock-pay.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.lock"
+        ]
+      },
+      "detection": "包名匹配 + 注入锁屏界面",
+      "impact": "设备被锁死、文件被加密，往往伴随勒索要挟",
+      "remediation": [
+        "进入安全模式重启设备",
+        "在系统设置中取消设备管理器权限",
+        "卸载可疑应用",
+        "从备份恢复被加密的文件"
+      ],
+      "tags": [
+        "ransomware",
+        "lockscreen",
+        "credential"
+      ],
+      "first_seen": "2026-11-205",
+      "signature": "SHA256:c849a3112aecaed1…(示例)"
+    },
+    {
+      "id": "VIR-0018",
+      "package": "com.example.ransom.gallery",
+      "name": "相册加密勒索",
+      "category": "锁机勒索",
+      "risk": "极高",
+      "score": 96,
+      "desc": "加密相册目录并弹出支付页，威胁公开私密照片",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "GalleryRansom",
+      "severity": "S1",
+      "confidence": 93,
+      "behavior": [
+        "扫描相册目录",
+        "加密图片文件",
+        "弹出支付页",
+        "威胁公开照片"
+      ],
+      "indicators": {
+        "permissions": [
+          "READ_EXTERNAL_STORAGE",
+          "WRITE_EXTERNAL_STORAGE",
+          "SYSTEM_ALERT_WINDOW"
+        ],
+        "network": [
+          "gallery.lock-pay.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.lock"
+        ]
+      },
+      "detection": "包名匹配 + 扫描相册目录",
+      "impact": "设备被锁死、文件被加密，往往伴随勒索要挟",
+      "remediation": [
+        "进入安全模式重启设备",
+        "在系统设置中取消设备管理器权限",
+        "卸载可疑应用",
+        "从备份恢复被加密的文件"
+      ],
+      "tags": [
+        "ransomware",
+        "sextortion"
+      ],
+      "first_seen": "2026-11-207",
+      "signature": "SHA256:995efd89c45273eb…(示例)"
+    },
+    {
+      "id": "VIR-0019",
+      "package": "com.example.rat.spy",
+      "name": "远控控制端",
+      "category": "远控木马",
+      "risk": "极高",
+      "score": 100,
+      "desc": "长连接接收指令，可实时截屏、录音、读取通知与短信",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "SpyRAT",
+      "severity": "S1",
+      "confidence": 98,
+      "behavior": [
+        "建立长连接",
+        "实时截屏上传",
+        "录音与拍照",
+        "读取通知内容"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_ACCESSIBILITY_SERVICE",
+          "RECORD_AUDIO",
+          "CAMERA",
+          "QUERY_ALL_PACKAGES"
+        ],
+        "network": [
+          "spy.rat-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.agent"
+        ]
+      },
+      "detection": "包名匹配 + 建立长连接",
+      "impact": "手机被远程控制，可随时读取屏幕、收发短信、启动应用",
+      "remediation": [
+        "断网后卸载",
+        "修改主要账号密码",
+        "检查是否被安装未知证书",
+        "必要时恢复出厂设置"
+      ],
+      "tags": [
+        "rat",
+        "screen-capture",
+        "c2"
+      ],
+      "first_seen": "2026-11-202",
+      "signature": "SHA256:b86a1fc219783b3f…(示例)"
+    },
+    {
+      "id": "VIR-0020",
+      "package": "com.example.rat.hidden",
+      "name": "隐藏远控",
+      "category": "远控木马",
+      "risk": "极高",
+      "score": 98,
+      "desc": "安装后隐藏图标，靠推送唤醒执行远程指令",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "HiddenRAT",
+      "severity": "S1",
+      "confidence": 95,
+      "behavior": [
+        "安装后隐藏图标",
+        "推送唤醒",
+        "执行 shell 命令",
+        "自启动守护"
+      ],
+      "indicators": {
+        "permissions": [
+          "RECEIVE_BOOT_COMPLETED",
+          "FOREGROUND_SERVICE",
+          "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+        ],
+        "network": [
+          "hidden.rat-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.agent"
+        ]
+      },
+      "detection": "包名匹配 + 安装后隐藏图标",
+      "impact": "手机被远程控制，可随时读取屏幕、收发短信、启动应用",
+      "remediation": [
+        "断网后卸载",
+        "修改主要账号密码",
+        "检查是否被安装未知证书",
+        "必要时恢复出厂设置"
+      ],
+      "tags": [
+        "rat",
+        "hidden-icon",
+        "persistence"
+      ],
+      "first_seen": "2026-11-209",
+      "signature": "SHA256:5db569e927f98378…(示例)"
+    },
+    {
+      "id": "VIR-0021",
+      "package": "com.example.rat.telegram",
+      "name": "机器人远控",
+      "category": "远控木马",
+      "risk": "极高",
+      "score": 97,
+      "desc": "用即时通讯机器人当控制通道，指令藏在聊天消息里",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "TgRAT",
+      "severity": "S1",
+      "confidence": 94,
+      "behavior": [
+        "轮询机器人消息",
+        "解析指令",
+        "回传文件列表",
+        "静默上传文件"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "READ_EXTERNAL_STORAGE",
+          "READ_SMS"
+        ],
+        "network": [
+          "telegram.rat-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.agent"
+        ]
+      },
+      "detection": "包名匹配 + 轮询机器人消息",
+      "impact": "手机被远程控制，可随时读取屏幕、收发短信、启动应用",
+      "remediation": [
+        "断网后卸载",
+        "修改主要账号密码",
+        "检查是否被安装未知证书",
+        "必要时恢复出厂设置"
+      ],
+      "tags": [
+        "rat",
+        "im-c2",
+        "exfil"
+      ],
+      "first_seen": "2026-11-208",
+      "signature": "SHA256:50a58c1a7ee61b82…(示例)"
+    },
+    {
+      "id": "VIR-0022",
+      "package": "com.example.rat.socket",
+      "name": "长连接远控",
+      "category": "远控木马",
+      "risk": "极高",
+      "score": 95,
+      "desc": "自建 socket 通道，断线重连后继续接受控制",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "SocketRAT",
+      "severity": "S1",
+      "confidence": 92,
+      "behavior": [
+        "自建 socket 通道",
+        "断线重连",
+        "下发动态模块",
+        "清理日志"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "FOREGROUND_SERVICE",
+          "WAKE_LOCK"
+        ],
+        "network": [
+          "socket.rat-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.agent"
+        ]
+      },
+      "detection": "包名匹配 + 自建 socket 通道",
+      "impact": "手机被远程控制，可随时读取屏幕、收发短信、启动应用",
+      "remediation": [
+        "断网后卸载",
+        "修改主要账号密码",
+        "检查是否被安装未知证书",
+        "必要时恢复出厂设置"
+      ],
+      "tags": [
+        "rat",
+        "socket",
+        "dropper"
+      ],
+      "first_seen": "2026-11-206",
+      "signature": "SHA256:6d6fec2308a2002f…(示例)"
+    },
+    {
+      "id": "VIR-0023",
+      "package": "com.example.bank.overlay",
+      "name": "覆盖式银行木马",
+      "category": "银行木马",
+      "risk": "极高",
+      "score": 99,
+      "desc": "监控前台应用，在网银启动时盖上同款假登录页",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "BankOverlay",
+      "severity": "S1",
+      "confidence": 97,
+      "behavior": [
+        "监控前台应用",
+        "绘制同款假页面",
+        "窃取账号密码",
+        "转发短信验证码"
+      ],
+      "indicators": {
+        "permissions": [
+          "SYSTEM_ALERT_WINDOW",
+          "BIND_ACCESSIBILITY_SERVICE",
+          "RECEIVE_SMS"
+        ],
+        "network": [
+          "overlay.bank-gate.example"
+        ],
+        "file_hints": [
+          "/data/data/.bankcfg"
+        ]
+      },
+      "detection": "包名匹配 + 监控前台应用",
+      "impact": "网银与支付凭证被窃取，账户资金面临直接风险",
+      "remediation": [
+        "立即卸载",
+        "联系银行冻结并更换卡号",
+        "更换支付与网银密码",
+        "检查账单中的异常交易"
+      ],
+      "tags": [
+        "banker",
+        "overlay",
+        "credential"
+      ],
+      "first_seen": "2026-11-201",
+      "signature": "SHA256:05761483e4cb9872…(示例)"
+    },
+    {
+      "id": "VIR-0024",
+      "package": "com.example.bank.sms",
+      "name": "短信拦截银行木马",
+      "category": "银行木马",
+      "risk": "极高",
+      "score": 98,
+      "desc": "拦截银行扣款短信并转发到指定号码，隐藏交易提醒",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "BankSMS",
+      "severity": "S1",
+      "confidence": 96,
+      "behavior": [
+        "注册短信接收器",
+        "匹配银行关键词",
+        "转发到指定号码",
+        "屏蔽原始通知"
+      ],
+      "indicators": {
+        "permissions": [
+          "RECEIVE_SMS",
+          "READ_SMS",
+          "SEND_SMS",
+          "POST_NOTIFICATIONS"
+        ],
+        "network": [
+          "sms.bank-gate.example"
+        ],
+        "file_hints": [
+          "/data/data/.bankcfg"
+        ]
+      },
+      "detection": "包名匹配 + 注册短信接收器",
+      "impact": "网银与支付凭证被窃取，账户资金面临直接风险",
+      "remediation": [
+        "立即卸载",
+        "联系银行冻结并更换卡号",
+        "更换支付与网银密码",
+        "检查账单中的异常交易"
+      ],
+      "tags": [
+        "banker",
+        "sms-intercept"
+      ],
+      "first_seen": "2026-11-209",
+      "signature": "SHA256:9abebfbc6337903c…(示例)"
+    },
+    {
+      "id": "VIR-0025",
+      "package": "com.example.bank.qr",
+      "name": "收款码替换",
+      "category": "银行木马",
+      "risk": "极高",
+      "score": 96,
+      "desc": "在支付页面替换收款二维码，把付款导向攻击者账户",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "QrSwap",
+      "severity": "S1",
+      "confidence": 93,
+      "behavior": [
+        "监听支付页面",
+        "替换二维码图片",
+        "劫持剪贴板",
+        "确认支付结果"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_ACCESSIBILITY_SERVICE",
+          "SYSTEM_ALERT_WINDOW",
+          "READ_CLIPBOARD"
+        ],
+        "network": [
+          "qr.bank-gate.example"
+        ],
+        "file_hints": [
+          "/data/data/.bankcfg"
+        ]
+      },
+      "detection": "包名匹配 + 监听支付页面",
+      "impact": "网银与支付凭证被窃取，账户资金面临直接风险",
+      "remediation": [
+        "立即卸载",
+        "联系银行冻结并更换卡号",
+        "更换支付与网银密码",
+        "检查账单中的异常交易"
+      ],
+      "tags": [
+        "banker",
+        "qr-swap",
+        "clipboard"
+      ],
+      "first_seen": "2026-11-207",
+      "signature": "SHA256:1878237fea36781f…(示例)"
+    },
+    {
+      "id": "VIR-0026",
+      "package": "com.example.bank.fake",
+      "name": "假银行客户端",
+      "category": "银行木马",
+      "risk": "极高",
+      "score": 94,
+      "desc": "仿冒城商行客户端，登录页与官方几乎一致",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "FakeBank",
+      "severity": "S1",
+      "confidence": 92,
+      "behavior": [
+        "仿冒官方图标",
+        "伪造登录页",
+        "上传账号密码",
+        "显示假余额"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "READ_PHONE_STATE",
+          "CAMERA"
+        ],
+        "network": [
+          "fake.bank-gate.example"
+        ],
+        "file_hints": [
+          "/data/data/.bankcfg"
+        ]
+      },
+      "detection": "包名匹配 + 仿冒官方图标",
+      "impact": "网银与支付凭证被窃取，账户资金面临直接风险",
+      "remediation": [
+        "立即卸载",
+        "联系银行冻结并更换卡号",
+        "更换支付与网银密码",
+        "检查账单中的异常交易"
+      ],
+      "tags": [
+        "banker",
+        "phishing",
+        "fake-app"
+      ],
+      "first_seen": "2026-11-205",
+      "signature": "SHA256:57d652b120bf7157…(示例)"
+    },
+    {
+      "id": "VIR-0027",
+      "package": "com.example.sms.reader",
+      "name": "验证码读取",
+      "category": "短信劫持",
+      "risk": "高危",
+      "score": 93,
+      "desc": "后台读取全部短信，优先提取验证码并即时上传",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "SmsReader",
+      "severity": "S2",
+      "confidence": 92,
+      "behavior": [
+        "监听短信入库",
+        "正则提取验证码",
+        "即时上传",
+        "静默运行"
+      ],
+      "indicators": {
+        "permissions": [
+          "READ_SMS",
+          "RECEIVE_SMS",
+          "INTERNET"
+        ],
+        "network": [
+          "reader.sms-relay.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.smsq"
+        ]
+      },
+      "detection": "包名匹配 + 监听短信入库",
+      "impact": "验证码与银行短信被读取、转发或拦截，账号可被接管",
+      "remediation": [
+        "卸载并检查短信权限",
+        "联系运营商查询异常转发",
+        "更换重要账号密码",
+        "开启双重验证"
+      ],
+      "tags": [
+        "sms-stealer",
+        "otp"
+      ],
+      "first_seen": "2026-11-204",
+      "signature": "SHA256:7a6cbcb445a60677…(示例)"
+    },
+    {
+      "id": "VIR-0028",
+      "package": "com.example.sms.forward",
+      "name": "短信转发",
+      "category": "短信劫持",
+      "risk": "高危",
+      "score": 91,
+      "desc": "把收到的短信逐条转发到指定号码，用户无感知",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "SmsForward",
+      "severity": "S2",
+      "confidence": 90,
+      "behavior": [
+        "注册短信广播",
+        "逐条转发",
+        "隐藏发送记录",
+        "开机自启"
+      ],
+      "indicators": {
+        "permissions": [
+          "RECEIVE_SMS",
+          "SEND_SMS",
+          "RECEIVE_BOOT_COMPLETED"
+        ],
+        "network": [
+          "forward.sms-relay.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.smsq"
+        ]
+      },
+      "detection": "包名匹配 + 注册短信广播",
+      "impact": "验证码与银行短信被读取、转发或拦截，账号可被接管",
+      "remediation": [
+        "卸载并检查短信权限",
+        "联系运营商查询异常转发",
+        "更换重要账号密码",
+        "开启双重验证"
+      ],
+      "tags": [
+        "sms-stealer",
+        "forward"
+      ],
+      "first_seen": "2026-11-202",
+      "signature": "SHA256:03e8ccd8067af676…(示例)"
+    },
+    {
+      "id": "VIR-0029",
+      "package": "com.example.sms.block",
+      "name": "验证码拦截",
+      "category": "短信劫持",
+      "risk": "高危",
+      "score": 92,
+      "desc": "拦截特定号码短信，让用户收不到银行与平台提醒",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "SmsBlock",
+      "severity": "S2",
+      "confidence": 91,
+      "behavior": [
+        "按号码过滤",
+        "阻断通知",
+        "写入已读",
+        "静默删除"
+      ],
+      "indicators": {
+        "permissions": [
+          "RECEIVE_SMS",
+          "POST_NOTIFICATIONS",
+          "READ_SMS"
+        ],
+        "network": [
+          "block.sms-relay.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.smsq"
+        ]
+      },
+      "detection": "包名匹配 + 按号码过滤",
+      "impact": "验证码与银行短信被读取、转发或拦截，账号可被接管",
+      "remediation": [
+        "卸载并检查短信权限",
+        "联系运营商查询异常转发",
+        "更换重要账号密码",
+        "开启双重验证"
+      ],
+      "tags": [
+        "sms-stealer",
+        "intercept"
+      ],
+      "first_seen": "2026-11-203",
+      "signature": "SHA256:0b78e24b38ec03e3…(示例)"
+    },
+    {
+      "id": "VIR-0030",
+      "package": "com.example.sms.bulk",
+      "name": "短信群发",
+      "category": "短信劫持",
+      "risk": "高危",
+      "score": 88,
+      "desc": "后台向通讯录群发推广或诈骗短信，产生大量话费",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "SmsBulk",
+      "severity": "S2",
+      "confidence": 88,
+      "behavior": [
+        "读取通讯录",
+        "批量发送短信",
+        "规避频控",
+        "删除发送记录"
+      ],
+      "indicators": {
+        "permissions": [
+          "READ_CONTACTS",
+          "SEND_SMS",
+          "READ_PHONE_STATE"
+        ],
+        "network": [
+          "bulk.sms-relay.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.smsq"
+        ]
+      },
+      "detection": "包名匹配 + 读取通讯录",
+      "impact": "验证码与银行短信被读取、转发或拦截，账号可被接管",
+      "remediation": [
+        "卸载并检查短信权限",
+        "联系运营商查询异常转发",
+        "更换重要账号密码",
+        "开启双重验证"
+      ],
+      "tags": [
+        "sms-abuse",
+        "premium"
+      ],
+      "first_seen": "2026-11-208",
+      "signature": "SHA256:e498644b7831c736…(示例)"
+    },
+    {
+      "id": "VIR-0031",
+      "package": "com.example.privacy.contacts",
+      "name": "通讯录爬取",
+      "category": "隐私窃取",
+      "risk": "高危",
+      "score": 87,
+      "desc": "全量读取通讯录与通话记录并打包上传",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "ContactGrab",
+      "severity": "S2",
+      "confidence": 90,
+      "behavior": [
+        "读取通讯录",
+        "读取通话记录",
+        "打包压缩",
+        "分片上传"
+      ],
+      "indicators": {
+        "permissions": [
+          "READ_CONTACTS",
+          "READ_CALL_LOG",
+          "INTERNET"
+        ],
+        "network": [
+          "contacts.collect.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.cache_p"
+        ]
+      },
+      "detection": "包名匹配 + 读取通讯录",
+      "impact": "通讯录、相册、位置等个人信息被批量外传",
+      "remediation": [
+        "立即卸载",
+        "在账号安全中心注销异常登录",
+        "检查云端备份是否被同步",
+        "告知联系人警惕诈骗"
+      ],
+      "tags": [
+        "privacy",
+        "contacts",
+        "exfil"
+      ],
+      "first_seen": "2026-11-207",
+      "signature": "SHA256:5ad39c215cdcc620…(示例)"
+    },
+    {
+      "id": "VIR-0032",
+      "package": "com.example.privacy.photo",
+      "name": "相册窃取",
+      "category": "隐私窃取",
+      "risk": "高危",
+      "score": 86,
+      "desc": "后台扫描相册，挑选人像与证件类照片上传",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "PhotoThief",
+      "severity": "S2",
+      "confidence": 89,
+      "behavior": [
+        "扫描相册",
+        "识别人像与证件",
+        "压缩上传",
+        "仅在充电时运行"
+      ],
+      "indicators": {
+        "permissions": [
+          "READ_EXTERNAL_STORAGE",
+          "READ_MEDIA_IMAGES",
+          "INTERNET"
+        ],
+        "network": [
+          "photo.collect.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.cache_p"
+        ]
+      },
+      "detection": "包名匹配 + 扫描相册",
+      "impact": "通讯录、相册、位置等个人信息被批量外传",
+      "remediation": [
+        "立即卸载",
+        "在账号安全中心注销异常登录",
+        "检查云端备份是否被同步",
+        "告知联系人警惕诈骗"
+      ],
+      "tags": [
+        "privacy",
+        "photos",
+        "exfil"
+      ],
+      "first_seen": "2026-11-206",
+      "signature": "SHA256:2f479c34cbc2e4df…(示例)"
+    },
+    {
+      "id": "VIR-0033",
+      "package": "com.example.privacy.clip",
+      "name": "剪贴板监听",
+      "category": "隐私窃取",
+      "risk": "高危",
+      "score": 84,
+      "desc": "常驻监听剪贴板，抓取密码与验证码",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "ClipSpy",
+      "severity": "S2",
+      "confidence": 86,
+      "behavior": [
+        "监听剪贴板变化",
+        "过滤长度与关键词",
+        "上传命中内容",
+        "后台保活"
+      ],
+      "indicators": {
+        "permissions": [
+          "READ_CLIPBOARD",
+          "FOREGROUND_SERVICE",
+          "INTERNET"
+        ],
+        "network": [
+          "clip.collect.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.cache_p"
+        ]
+      },
+      "detection": "包名匹配 + 监听剪贴板变化",
+      "impact": "通讯录、相册、位置等个人信息被批量外传",
+      "remediation": [
+        "立即卸载",
+        "在账号安全中心注销异常登录",
+        "检查云端备份是否被同步",
+        "告知联系人警惕诈骗"
+      ],
+      "tags": [
+        "privacy",
+        "clipboard",
+        "spyware"
+      ],
+      "first_seen": "2026-11-204",
+      "signature": "SHA256:01a7a82bcc1d02a8…(示例)"
+    },
+    {
+      "id": "VIR-0034",
+      "package": "com.example.privacy.loc",
+      "name": "后台定位跟踪",
+      "category": "隐私窃取",
+      "risk": "高危",
+      "score": 85,
+      "desc": "持续上报精确位置，即使用户关闭前台也照样采集",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "LocTrack",
+      "severity": "S2",
+      "confidence": 88,
+      "behavior": [
+        "申请后台定位",
+        "定时上报坐标",
+        "记录停留点",
+        "生成轨迹"
+      ],
+      "indicators": {
+        "permissions": [
+          "ACCESS_FINE_LOCATION",
+          "ACCESS_BACKGROUND_LOCATION",
+          "FOREGROUND_SERVICE"
+        ],
+        "network": [
+          "loc.collect.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.cache_p"
+        ]
+      },
+      "detection": "包名匹配 + 申请后台定位",
+      "impact": "通讯录、相册、位置等个人信息被批量外传",
+      "remediation": [
+        "立即卸载",
+        "在账号安全中心注销异常登录",
+        "检查云端备份是否被同步",
+        "告知联系人警惕诈骗"
+      ],
+      "tags": [
+        "privacy",
+        "location",
+        "stalkerware"
+      ],
+      "first_seen": "2026-11-205",
+      "signature": "SHA256:51fac6138dbceb60…(示例)"
+    },
+    {
+      "id": "VIR-0035",
+      "package": "com.example.privacy.calllog",
+      "name": "通话记录窃取",
+      "category": "隐私窃取",
+      "risk": "高危",
+      "score": 83,
+      "desc": "导出全部通话记录与联系人备注，用于二次诈骗",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "CallLogSpy",
+      "severity": "S2",
+      "confidence": 85,
+      "behavior": [
+        "读取通话记录",
+        "关联联系人",
+        "导出文本",
+        "定时上传"
+      ],
+      "indicators": {
+        "permissions": [
+          "READ_CALL_LOG",
+          "READ_CONTACTS",
+          "INTERNET"
+        ],
+        "network": [
+          "calllog.collect.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.cache_p"
+        ]
+      },
+      "detection": "包名匹配 + 读取通话记录",
+      "impact": "通讯录、相册、位置等个人信息被批量外传",
+      "remediation": [
+        "立即卸载",
+        "在账号安全中心注销异常登录",
+        "检查云端备份是否被同步",
+        "告知联系人警惕诈骗"
+      ],
+      "tags": [
+        "privacy",
+        "calllog"
+      ],
+      "first_seen": "2026-11-203",
+      "signature": "SHA256:6482133407c7f66d…(示例)"
+    },
+    {
+      "id": "VIR-0036",
+      "package": "com.example.ad.fullscreen",
+      "name": "全屏广告霸屏",
+      "category": "恶意广告",
+      "risk": "中危",
+      "score": 65,
+      "desc": "解锁或切换应用时强制弹出全屏广告，关闭按钮极小",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "FullAd",
+      "severity": "S3",
+      "confidence": 84,
+      "behavior": [
+        "监听解锁事件",
+        "弹出全屏广告",
+        "伪装关闭按钮",
+        "后台拉起"
+      ],
+      "indicators": {
+        "permissions": [
+          "SYSTEM_ALERT_WINDOW",
+          "RECEIVE_BOOT_COMPLETED",
+          "POST_NOTIFICATIONS"
+        ],
+        "network": [
+          "fullscreen.adpush.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.adcache"
+        ]
+      },
+      "detection": "包名匹配 + 监听解锁事件",
+      "impact": "高频弹出广告、劫持桌面图标，消耗流量与电量",
+      "remediation": [
+        "卸载应用",
+        "关闭其通知与悬浮窗权限",
+        "检查桌面是否被添加快捷方式",
+        "更换来源不明的下载渠道"
+      ],
+      "tags": [
+        "adware",
+        "fullscreen",
+        "overlay"
+      ],
+      "first_seen": "2026-11-203",
+      "signature": "SHA256:5b172516492db0ba…(示例)"
+    },
+    {
+      "id": "VIR-0037",
+      "package": "com.example.ad.lockscreen",
+      "name": "锁屏广告",
+      "category": "恶意广告",
+      "risk": "中危",
+      "score": 63,
+      "desc": "替换锁屏壁纸为广告，点击后跳转推广页",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "LockAd",
+      "severity": "S3",
+      "confidence": 82,
+      "behavior": [
+        "覆盖锁屏壁纸",
+        "展示广告图",
+        "点击跳转推广",
+        "统计曝光"
+      ],
+      "indicators": {
+        "permissions": [
+          "SYSTEM_ALERT_WINDOW",
+          "SET_WALLPAPER",
+          "POST_NOTIFICATIONS"
+        ],
+        "network": [
+          "lockscreen.adpush.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.adcache"
+        ]
+      },
+      "detection": "包名匹配 + 覆盖锁屏壁纸",
+      "impact": "高频弹出广告、劫持桌面图标，消耗流量与电量",
+      "remediation": [
+        "卸载应用",
+        "关闭其通知与悬浮窗权限",
+        "检查桌面是否被添加快捷方式",
+        "更换来源不明的下载渠道"
+      ],
+      "tags": [
+        "adware",
+        "lockscreen"
+      ],
+      "first_seen": "2026-11-201",
+      "signature": "SHA256:d5f361b0b7e6b6a6…(示例)"
+    },
+    {
+      "id": "VIR-0038",
+      "package": "com.example.ad.notification",
+      "name": "通知栏广告推送",
+      "category": "恶意广告",
+      "risk": "中危",
+      "score": 61,
+      "desc": "高频推送通知栏广告，静默开启通知权限",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "NotifyAd",
+      "severity": "S3",
+      "confidence": 80,
+      "behavior": [
+        "批量推送通知",
+        "伪装系统提示",
+        "点击跳转下载",
+        "后台保活"
+      ],
+      "indicators": {
+        "permissions": [
+          "POST_NOTIFICATIONS",
+          "FOREGROUND_SERVICE",
+          "RECEIVE_BOOT_COMPLETED"
+        ],
+        "network": [
+          "notification.adpush.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.adcache"
+        ]
+      },
+      "detection": "包名匹配 + 批量推送通知",
+      "impact": "高频弹出广告、劫持桌面图标，消耗流量与电量",
+      "remediation": [
+        "卸载应用",
+        "关闭其通知与悬浮窗权限",
+        "检查桌面是否被添加快捷方式",
+        "更换来源不明的下载渠道"
+      ],
+      "tags": [
+        "adware",
+        "notification"
+      ],
+      "first_seen": "2026-11-208",
+      "signature": "SHA256:3cfc245c417cea2f…(示例)"
+    },
+    {
+      "id": "VIR-0039",
+      "package": "com.example.ad.icon",
+      "name": "桌面图标劫持",
+      "category": "恶意广告",
+      "risk": "中危",
+      "score": 66,
+      "desc": "在桌面偷偷添加快捷方式，点击即跳转推广或下载",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "IconHijack",
+      "severity": "S3",
+      "confidence": 83,
+      "behavior": [
+        "创建桌面快捷方式",
+        "替换图标",
+        "点击跳转",
+        "静默安装"
+      ],
+      "indicators": {
+        "permissions": [
+          "INSTALL_SHORTCUT",
+          "REQUEST_INSTALL_PACKAGES",
+          "SYSTEM_ALERT_WINDOW"
+        ],
+        "network": [
+          "icon.adpush.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.adcache"
+        ]
+      },
+      "detection": "包名匹配 + 创建桌面快捷方式",
+      "impact": "高频弹出广告、劫持桌面图标，消耗流量与电量",
+      "remediation": [
+        "卸载应用",
+        "关闭其通知与悬浮窗权限",
+        "检查桌面是否被添加快捷方式",
+        "更换来源不明的下载渠道"
+      ],
+      "tags": [
+        "adware",
+        "shortcut"
+      ],
+      "first_seen": "2026-11-204",
+      "signature": "SHA256:1dd3857fb43f8695…(示例)"
+    },
+    {
+      "id": "VIR-0040",
+      "package": "com.example.ad.click",
+      "name": "模拟点击刷量",
+      "category": "恶意广告",
+      "risk": "中危",
+      "score": 64,
+      "desc": "无障碍模拟点击广告位，虚增曝光并消耗流量",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "ClickBot",
+      "severity": "S3",
+      "confidence": 85,
+      "behavior": [
+        "申请无障碍",
+        "识别广告控件",
+        "自动点击",
+        "清理痕迹"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_ACCESSIBILITY_SERVICE",
+          "INTERNET",
+          "WAKE_LOCK"
+        ],
+        "network": [
+          "click.adpush.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.adcache"
+        ]
+      },
+      "detection": "包名匹配 + 申请无障碍",
+      "impact": "高频弹出广告、劫持桌面图标，消耗流量与电量",
+      "remediation": [
+        "卸载应用",
+        "关闭其通知与悬浮窗权限",
+        "检查桌面是否被添加快捷方式",
+        "更换来源不明的下载渠道"
+      ],
+      "tags": [
+        "adware",
+        "click-fraud",
+        "a11y"
+      ],
+      "first_seen": "2026-11-202",
+      "signature": "SHA256:e21ca5b9ee65c788…(示例)"
+    },
+    {
+      "id": "VIR-0041",
+      "package": "com.example.phish.bank",
+      "name": "假网银登录页",
+      "category": "钓鱼欺诈",
+      "risk": "高危",
+      "score": 78,
+      "desc": "以「额度提升」为由跳转假网银页面收集账号密码",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "PhishBank",
+      "severity": "S2",
+      "confidence": 88,
+      "behavior": [
+        "推送诱导链接",
+        "加载假登录页",
+        "回传凭证",
+        "跳转真站掩盖"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "SYSTEM_ALERT_WINDOW"
+        ],
+        "network": [
+          "bank.phish-login.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.web"
+        ]
+      },
+      "detection": "包名匹配 + 推送诱导链接",
+      "impact": "诱导在伪造页面输入账号、密码、验证码，造成直接财产损失",
+      "remediation": [
+        "不要在任何页面输入验证码",
+        "卸载应用",
+        "通过官方 App 核验订单或补贴",
+        "报警并保留截图证据"
+      ],
+      "tags": [
+        "phishing",
+        "banker"
+      ],
+      "first_seen": "2026-11-207",
+      "signature": "SHA256:6f4239c89ad62118…(示例)"
+    },
+    {
+      "id": "VIR-0042",
+      "package": "com.example.phish.qq",
+      "name": "假账号申诉页",
+      "category": "钓鱼欺诈",
+      "risk": "高危",
+      "score": 74,
+      "desc": "仿冒账号申诉流程，骗取账号、密码与短信验证码",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "PhishQQ",
+      "severity": "S2",
+      "confidence": 86,
+      "behavior": [
+        "仿冒申诉页",
+        "收集验证码",
+        "修改密保",
+        "转卖账号"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "READ_SMS"
+        ],
+        "network": [
+          "qq.phish-login.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.web"
+        ]
+      },
+      "detection": "包名匹配 + 仿冒申诉页",
+      "impact": "诱导在伪造页面输入账号、密码、验证码，造成直接财产损失",
+      "remediation": [
+        "不要在任何页面输入验证码",
+        "卸载应用",
+        "通过官方 App 核验订单或补贴",
+        "报警并保留截图证据"
+      ],
+      "tags": [
+        "phishing",
+        "account-takeover"
+      ],
+      "first_seen": "2026-11-203",
+      "signature": "SHA256:5594d559d02cf7a4…(示例)"
+    },
+    {
+      "id": "VIR-0043",
+      "package": "com.example.phish.gov",
+      "name": "假政务补贴",
+      "category": "钓鱼欺诈",
+      "risk": "高危",
+      "score": 76,
+      "desc": "以「补贴申领」为名收集身份证与银行卡信息",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "PhishGov",
+      "severity": "S2",
+      "confidence": 87,
+      "behavior": [
+        "伪造政务页面",
+        "收集身份证信息",
+        "收集银行卡号",
+        "诱导转账"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "READ_CONTACTS"
+        ],
+        "network": [
+          "gov.phish-login.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.web"
+        ]
+      },
+      "detection": "包名匹配 + 伪造政务页面",
+      "impact": "诱导在伪造页面输入账号、密码、验证码，造成直接财产损失",
+      "remediation": [
+        "不要在任何页面输入验证码",
+        "卸载应用",
+        "通过官方 App 核验订单或补贴",
+        "报警并保留截图证据"
+      ],
+      "tags": [
+        "phishing",
+        "fraud"
+      ],
+      "first_seen": "2026-11-205",
+      "signature": "SHA256:4f00dda76075d73f…(示例)"
+    },
+    {
+      "id": "VIR-0044",
+      "package": "com.example.phish.delivery",
+      "name": "假快递理赔",
+      "category": "钓鱼欺诈",
+      "risk": "高危",
+      "score": 72,
+      "desc": "冒充快递客服，以理赔为由诱导填写支付信息",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "PhishParcel",
+      "severity": "S2",
+      "confidence": 85,
+      "behavior": [
+        "短信诱导",
+        "假理赔页面",
+        "收集支付信息",
+        "小额试探扣款"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "READ_SMS"
+        ],
+        "network": [
+          "delivery.phish-login.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.web"
+        ]
+      },
+      "detection": "包名匹配 + 短信诱导",
+      "impact": "诱导在伪造页面输入账号、密码、验证码，造成直接财产损失",
+      "remediation": [
+        "不要在任何页面输入验证码",
+        "卸载应用",
+        "通过官方 App 核验订单或补贴",
+        "报警并保留截图证据"
+      ],
+      "tags": [
+        "phishing",
+        "social-engineering"
+      ],
+      "first_seen": "2026-11-201",
+      "signature": "SHA256:0ef339c8a70e47bc…(示例)"
+    },
+    {
+      "id": "VIR-0045",
+      "package": "com.example.silent.apk",
+      "name": "静默装包",
+      "category": "静默下载",
+      "risk": "高危",
+      "score": 75,
+      "desc": "下载 APK 到私有目录后调用安装器诱导安装",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "SilentApk",
+      "severity": "S2",
+      "confidence": 87,
+      "behavior": [
+        "后台下载 APK",
+        "诱导点击安装",
+        "申请未知来源权限",
+        "安装后激活"
+      ],
+      "indicators": {
+        "permissions": [
+          "REQUEST_INSTALL_PACKAGES",
+          "MANAGE_EXTERNAL_STORAGE",
+          "INTERNET"
+        ],
+        "network": [
+          "apk.promo-cdn.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.dl"
+        ]
+      },
+      "detection": "包名匹配 + 后台下载 APK",
+      "impact": "后台偷偷下载并安装其它应用，用户无从察觉",
+      "remediation": [
+        "卸载应用",
+        "关闭「安装未知应用」权限",
+        "检查近期新装应用",
+        "开启安装前校验"
+      ],
+      "tags": [
+        "dropper",
+        "silent-install"
+      ],
+      "first_seen": "2026-11-204",
+      "signature": "SHA256:215a25105deca9db…(示例)"
+    },
+    {
+      "id": "VIR-0046",
+      "package": "com.example.silent.promo",
+      "name": "后台推广安装",
+      "category": "静默下载",
+      "risk": "高危",
+      "score": 71,
+      "desc": "按服务端指令批量下载推广包并逐个拉起安装",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "PromoPush",
+      "severity": "S2",
+      "confidence": 84,
+      "behavior": [
+        "拉取推广列表",
+        "批量下载",
+        "逐个拉起安装",
+        "上报激活"
+      ],
+      "indicators": {
+        "permissions": [
+          "REQUEST_INSTALL_PACKAGES",
+          "INTERNET",
+          "WAKE_LOCK"
+        ],
+        "network": [
+          "promo.promo-cdn.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.dl"
+        ]
+      },
+      "detection": "包名匹配 + 拉取推广列表",
+      "impact": "后台偷偷下载并安装其它应用，用户无从察觉",
+      "remediation": [
+        "卸载应用",
+        "关闭「安装未知应用」权限",
+        "检查近期新装应用",
+        "开启安装前校验"
+      ],
+      "tags": [
+        "dropper",
+        "promotion"
+      ],
+      "first_seen": "2026-11-209",
+      "signature": "SHA256:7e29eaf3e678a70f…(示例)"
+    },
+    {
+      "id": "VIR-0047",
+      "package": "com.example.silent.update",
+      "name": "假更新下发",
+      "category": "静默下载",
+      "risk": "高危",
+      "score": 73,
+      "desc": "伪装成应用更新，实际下发恶意模块",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "FakeUpdate",
+      "severity": "S2",
+      "confidence": 86,
+      "behavior": [
+        "检查假更新",
+        "下载恶意包",
+        "替换组件",
+        "重启生效"
+      ],
+      "indicators": {
+        "permissions": [
+          "REQUEST_INSTALL_PACKAGES",
+          "FOREGROUND_SERVICE",
+          "INTERNET"
+        ],
+        "network": [
+          "update.promo-cdn.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.dl"
+        ]
+      },
+      "detection": "包名匹配 + 检查假更新",
+      "impact": "后台偷偷下载并安装其它应用，用户无从察觉",
+      "remediation": [
+        "卸载应用",
+        "关闭「安装未知应用」权限",
+        "检查近期新装应用",
+        "开启安装前校验"
+      ],
+      "tags": [
+        "dropper",
+        "update-hijack"
+      ],
+      "first_seen": "2026-11-202",
+      "signature": "SHA256:01640b21c5d0e124…(示例)"
+    },
+    {
+      "id": "VIR-0048",
+      "package": "com.example.coin.xmr",
+      "name": "门罗币挖矿",
+      "category": "挖矿木马",
+      "risk": "中危",
+      "score": 67,
+      "desc": "后台使用 CPU 挖矿，夜间满负载导致发热耗电",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "XmrMiner",
+      "severity": "S3",
+      "confidence": 88,
+      "behavior": [
+        "检测 CPU 核数",
+        "启动挖矿线程",
+        "上报算力",
+        "限制前台占用"
+      ],
+      "indicators": {
+        "permissions": [
+          "FOREGROUND_SERVICE",
+          "WAKE_LOCK",
+          "INTERNET"
+        ],
+        "network": [
+          "xmr.pool-proxy.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.miner"
+        ]
+      },
+      "detection": "包名匹配 + 检测 CPU 核数",
+      "impact": "占用 CPU 与电量挖矿，导致发热、卡顿、电池损耗",
+      "remediation": [
+        "卸载应用",
+        "检查后台耗电排行",
+        "限制后台活动",
+        "必要时恢复出厂设置"
+      ],
+      "tags": [
+        "miner",
+        "xmr",
+        "resource-abuse"
+      ],
+      "first_seen": "2026-11-205",
+      "signature": "SHA256:e933bdb346d462bf…(示例)"
+    },
+    {
+      "id": "VIR-0049",
+      "package": "com.example.coin.pool",
+      "name": "矿池代理",
+      "category": "挖矿木马",
+      "risk": "中危",
+      "score": 69,
+      "desc": "把设备当作矿池中转节点，持续占用网络与电量",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "PoolProxy",
+      "severity": "S3",
+      "confidence": 85,
+      "behavior": [
+        "连接矿池",
+        "转发算力",
+        "保持长连接",
+        "规避流量统计"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "FOREGROUND_SERVICE",
+          "ACCESS_NETWORK_STATE"
+        ],
+        "network": [
+          "pool.pool-proxy.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.miner"
+        ]
+      },
+      "detection": "包名匹配 + 连接矿池",
+      "impact": "占用 CPU 与电量挖矿，导致发热、卡顿、电池损耗",
+      "remediation": [
+        "卸载应用",
+        "检查后台耗电排行",
+        "限制后台活动",
+        "必要时恢复出厂设置"
+      ],
+      "tags": [
+        "miner",
+        "proxy"
+      ],
+      "first_seen": "2026-11-207",
+      "signature": "SHA256:70aab4829e2113d7…(示例)"
+    },
+    {
+      "id": "VIR-0050",
+      "package": "com.example.coin.silent",
+      "name": "夜间静默挖矿",
+      "category": "挖矿木马",
+      "risk": "中危",
+      "score": 68,
+      "desc": "仅在充电与息屏时启动挖矿，规避用户察觉",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "NightMiner",
+      "severity": "S3",
+      "confidence": 86,
+      "behavior": [
+        "监听息屏与充电",
+        "启动挖矿",
+        "检测电量退出",
+        "上报收益"
+      ],
+      "indicators": {
+        "permissions": [
+          "FOREGROUND_SERVICE",
+          "WAKE_LOCK",
+          "BATTERY_STATS"
+        ],
+        "network": [
+          "silent.pool-proxy.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.miner"
+        ]
+      },
+      "detection": "包名匹配 + 监听息屏与充电",
+      "impact": "占用 CPU 与电量挖矿，导致发热、卡顿、电池损耗",
+      "remediation": [
+        "卸载应用",
+        "检查后台耗电排行",
+        "限制后台活动",
+        "必要时恢复出厂设置"
+      ],
+      "tags": [
+        "miner",
+        "evasive"
+      ],
+      "first_seen": "2026-11-206",
+      "signature": "SHA256:5f551a0159f26e46…(示例)"
+    },
+    {
+      "id": "VIR-0051",
+      "package": "com.example.backdoor.root",
+      "name": "Root 提权后门",
+      "category": "后门程序",
+      "risk": "极高",
+      "score": 97,
+      "desc": "利用已知漏洞提权并常驻系统分区，卸载后仍可恢复",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "RootBackdoor",
+      "severity": "S1",
+      "confidence": 95,
+      "behavior": [
+        "探测系统版本",
+        "利用本地漏洞提权",
+        "写入系统分区",
+        "守护进程重启"
+      ],
+      "indicators": {
+        "permissions": [
+          "REQUEST_INSTALL_PACKAGES",
+          "RECEIVE_BOOT_COMPLETED",
+          "MOUNT_UNMOUNT_FILESYSTEMS"
+        ],
+        "network": [
+          "root.shell-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.bd"
+        ]
+      },
+      "detection": "包名匹配 + 探测系统版本",
+      "impact": "预留远程入口，可提权、下载任意模块、长期驻留",
+      "remediation": [
+        "立即卸载并断网",
+        "检查 Root 状态与 SU 管理",
+        "恢复出厂设置",
+        "排查同源安装的其他应用"
+      ],
+      "tags": [
+        "backdoor",
+        "root",
+        "persistence"
+      ],
+      "first_seen": "2026-11-208",
+      "signature": "SHA256:9559f5f3ace8ea89…(示例)"
+    },
+    {
+      "id": "VIR-0052",
+      "package": "com.example.backdoor.dropper",
+      "name": "二次释放器",
+      "category": "后门程序",
+      "risk": "极高",
+      "score": 90,
+      "desc": "首包体积很小，联网后再下载真正的恶意模块",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "Dropper",
+      "severity": "S2",
+      "confidence": 92,
+      "behavior": [
+        "联网拉取配置",
+        "下载加密模块",
+        "动态加载执行",
+        "删除落地文件"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "REQUEST_INSTALL_PACKAGES",
+          "READ_EXTERNAL_STORAGE"
+        ],
+        "network": [
+          "dropper.shell-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.bd"
+        ]
+      },
+      "detection": "包名匹配 + 联网拉取配置",
+      "impact": "预留远程入口，可提权、下载任意模块、长期驻留",
+      "remediation": [
+        "立即卸载并断网",
+        "检查 Root 状态与 SU 管理",
+        "恢复出厂设置",
+        "排查同源安装的其他应用"
+      ],
+      "tags": [
+        "dropper",
+        "staged"
+      ],
+      "first_seen": "2026-11-201",
+      "signature": "SHA256:c9753d9364e52d67…(示例)"
+    },
+    {
+      "id": "VIR-0053",
+      "package": "com.example.backdoor.shell2",
+      "name": "反弹 Shell",
+      "category": "后门程序",
+      "risk": "极高",
+      "score": 96,
+      "desc": "与外部主机建立反弹通道，执行任意系统命令",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "ReverseShell",
+      "severity": "S1",
+      "confidence": 94,
+      "behavior": [
+        "建立反弹连接",
+        "执行 shell 命令",
+        "回传执行结果",
+        "开启端口监听"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "FOREGROUND_SERVICE",
+          "WAKE_LOCK"
+        ],
+        "network": [
+          "shell2.shell-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.bd"
+        ]
+      },
+      "detection": "包名匹配 + 建立反弹连接",
+      "impact": "预留远程入口，可提权、下载任意模块、长期驻留",
+      "remediation": [
+        "立即卸载并断网",
+        "检查 Root 状态与 SU 管理",
+        "恢复出厂设置",
+        "排查同源安装的其他应用"
+      ],
+      "tags": [
+        "backdoor",
+        "shell",
+        "c2"
+      ],
+      "first_seen": "2026-11-207",
+      "signature": "SHA256:23d3e56c2a960203…(示例)"
+    },
+    {
+      "id": "VIR-0054",
+      "package": "com.example.spy.partner",
+      "name": "情侣定位监视",
+      "category": "间谍跟踪",
+      "risk": "高危",
+      "score": 82,
+      "desc": "以「情侣共享」为名持续上报位置与聊天通知",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "PartnerSpy",
+      "severity": "S2",
+      "confidence": 89,
+      "behavior": [
+        "隐藏图标",
+        "上报实时位置",
+        "读取通知内容",
+        "上传相册缩略图"
+      ],
+      "indicators": {
+        "permissions": [
+          "ACCESS_BACKGROUND_LOCATION",
+          "BIND_NOTIFICATION_LISTENER_SERVICE",
+          "READ_EXTERNAL_STORAGE"
+        ],
+        "network": [
+          "partner.track-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.spy"
+        ]
+      },
+      "detection": "包名匹配 + 隐藏图标",
+      "impact": "持续采集位置、录音、屏幕内容，侵犯个人隐私",
+      "remediation": [
+        "立即卸载",
+        "检查设备管理器中是否有陌生项",
+        "修改账号密码",
+        "对密切关系人说明情况"
+      ],
+      "tags": [
+        "stalkerware",
+        "location",
+        "privacy"
+      ],
+      "first_seen": "2026-11-202",
+      "signature": "SHA256:bedb1f5999fa1b07…(示例)"
+    },
+    {
+      "id": "VIR-0055",
+      "package": "com.example.spy.kid",
+      "name": "儿童监控滥用",
+      "category": "间谍跟踪",
+      "risk": "高危",
+      "score": 79,
+      "desc": "超出监护必要范围，采集通话、聊天与相册内容",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "KidTrack",
+      "severity": "S2",
+      "confidence": 86,
+      "behavior": [
+        "读取通话记录",
+        "截取聊天通知",
+        "后台录音",
+        "上传至第三方服务器"
+      ],
+      "indicators": {
+        "permissions": [
+          "READ_CALL_LOG",
+          "RECORD_AUDIO",
+          "BIND_NOTIFICATION_LISTENER_SERVICE"
+        ],
+        "network": [
+          "kid.track-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.spy"
+        ]
+      },
+      "detection": "包名匹配 + 读取通话记录",
+      "impact": "持续采集位置、录音、屏幕内容，侵犯个人隐私",
+      "remediation": [
+        "立即卸载",
+        "检查设备管理器中是否有陌生项",
+        "修改账号密码",
+        "对密切关系人说明情况"
+      ],
+      "tags": [
+        "stalkerware",
+        "over-collection"
+      ],
+      "first_seen": "2026-11-208",
+      "signature": "SHA256:57ef641a65d153a7…(示例)"
+    },
+    {
+      "id": "VIR-0056",
+      "package": "com.example.spy.screen",
+      "name": "屏幕录制窃取",
+      "category": "间谍跟踪",
+      "risk": "高危",
+      "score": 89,
+      "desc": "借屏幕录制权限持续截屏，提取验证码与聊天内容",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "ScreenSpy",
+      "severity": "S2",
+      "confidence": 92,
+      "behavior": [
+        "申请录屏权限",
+        "定时截屏",
+        "OCR 提取文字",
+        "上传截图"
+      ],
+      "indicators": {
+        "permissions": [
+          "FOREGROUND_SERVICE",
+          "MEDIA_PROJECTION",
+          "READ_EXTERNAL_STORAGE"
+        ],
+        "network": [
+          "screen.track-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.spy"
+        ]
+      },
+      "detection": "包名匹配 + 申请录屏权限",
+      "impact": "持续采集位置、录音、屏幕内容，侵犯个人隐私",
+      "remediation": [
+        "立即卸载",
+        "检查设备管理器中是否有陌生项",
+        "修改账号密码",
+        "对密切关系人说明情况"
+      ],
+      "tags": [
+        "spyware",
+        "screen-capture",
+        "ocr"
+      ],
+      "first_seen": "2026-11-209",
+      "signature": "SHA256:d2462dbafd4ec00e…(示例)"
+    },
+    {
+      "id": "VIR-0057",
+      "package": "com.example.spy.mic",
+      "name": "麦克风窃听",
+      "category": "间谍跟踪",
+      "risk": "高危",
+      "score": 88,
+      "desc": "在息屏状态下定时录音并上传，用户无任何提示",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "MicSpy",
+      "severity": "S2",
+      "confidence": 90,
+      "behavior": [
+        "定时唤醒录音",
+        "压缩音频",
+        "分片上传",
+        "关闭录音提示"
+      ],
+      "indicators": {
+        "permissions": [
+          "RECORD_AUDIO",
+          "FOREGROUND_SERVICE",
+          "WAKE_LOCK"
+        ],
+        "network": [
+          "mic.track-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.spy"
+        ]
+      },
+      "detection": "包名匹配 + 定时唤醒录音",
+      "impact": "持续采集位置、录音、屏幕内容，侵犯个人隐私",
+      "remediation": [
+        "立即卸载",
+        "检查设备管理器中是否有陌生项",
+        "修改账号密码",
+        "对密切关系人说明情况"
+      ],
+      "tags": [
+        "spyware",
+        "audio",
+        "privacy"
+      ],
+      "first_seen": "2026-11-208",
+      "signature": "SHA256:67e59fd82f3fe577…(示例)"
+    },
+    {
+      "id": "VIR-0058",
+      "package": "com.example.fake.settings",
+      "name": "假系统设置",
+      "category": "伪装系统",
+      "risk": "高危",
+      "score": 77,
+      "desc": "仿冒系统设置界面，诱导开启无障碍与设备管理器",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "FakeSettings",
+      "severity": "S2",
+      "confidence": 85,
+      "behavior": [
+        "仿冒设置界面",
+        "诱导授权",
+        "静默开启无障碍",
+        "锁定授权项"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_ACCESSIBILITY_SERVICE",
+          "BIND_DEVICE_ADMIN",
+          "SYSTEM_ALERT_WINDOW"
+        ],
+        "network": [
+          "settings.fake-sys.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.sys"
+        ]
+      },
+      "detection": "包名匹配 + 仿冒设置界面",
+      "impact": "冒充系统设置或安全中心，骗取高权限并长期驻留",
+      "remediation": [
+        "在系统设置中核验应用来源",
+        "卸载该应用",
+        "只从官方应用商店安装系统工具",
+        "检查无障碍与设备管理授权"
+      ],
+      "tags": [
+        "fake-app",
+        "privilege-escalation"
+      ],
+      "first_seen": "2026-11-206",
+      "signature": "SHA256:2361a473122a209d…(示例)"
+    },
+    {
+      "id": "VIR-0059",
+      "package": "com.example.fake.security",
+      "name": "假安全中心",
+      "category": "伪装系统",
+      "risk": "高危",
+      "score": 76,
+      "desc": "提示「手机存在 23 项风险」，诱导安装其推荐的清理工具",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "FakeSecurity",
+      "severity": "S2",
+      "confidence": 84,
+      "behavior": [
+        "伪造扫描结果",
+        "夸大风险",
+        "推荐安装其他应用",
+        "收取推广费"
+      ],
+      "indicators": {
+        "permissions": [
+          "QUERY_ALL_PACKAGES",
+          "SYSTEM_ALERT_WINDOW",
+          "INTERNET"
+        ],
+        "network": [
+          "security.fake-sys.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.sys"
+        ]
+      },
+      "detection": "包名匹配 + 伪造扫描结果",
+      "impact": "冒充系统设置或安全中心，骗取高权限并长期驻留",
+      "remediation": [
+        "在系统设置中核验应用来源",
+        "卸载该应用",
+        "只从官方应用商店安装系统工具",
+        "检查无障碍与设备管理授权"
+      ],
+      "tags": [
+        "fake-app",
+        "scareware"
+      ],
+      "first_seen": "2026-11-205",
+      "signature": "SHA256:237e8fe37331ff73…(示例)"
+    },
+    {
+      "id": "VIR-0060",
+      "package": "com.example.fake.ota",
+      "name": "假系统更新 OTA",
+      "category": "伪装系统",
+      "risk": "高危",
+      "score": 80,
+      "desc": "冒用系统更新名号推送安装包，实际为恶意模块",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "FakeOTA",
+      "severity": "S2",
+      "confidence": 88,
+      "behavior": [
+        "伪造更新提示",
+        "下载安装包",
+        "替换系统组件",
+        "开机自启"
+      ],
+      "indicators": {
+        "permissions": [
+          "REQUEST_INSTALL_PACKAGES",
+          "RECEIVE_BOOT_COMPLETED",
+          "INTERNET"
+        ],
+        "network": [
+          "ota.fake-sys.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.sys"
+        ]
+      },
+      "detection": "包名匹配 + 伪造更新提示",
+      "impact": "冒充系统设置或安全中心，骗取高权限并长期驻留",
+      "remediation": [
+        "在系统设置中核验应用来源",
+        "卸载该应用",
+        "只从官方应用商店安装系统工具",
+        "检查无障碍与设备管理授权"
+      ],
+      "tags": [
+        "fake-app",
+        "ota",
+        "dropper"
+      ],
+      "first_seen": "2026-11-209",
+      "signature": "SHA256:ef2a7d1d5fc15429…(示例)"
+    },
+    {
+      "id": "VIR-0061",
+      "package": "com.example.fake.permission",
+      "name": "假权限管理",
+      "category": "伪装系统",
+      "risk": "高危",
+      "score": 74,
+      "desc": "以「一键授权」为名，批量申请与应用功能无关的权限",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "FakePerm",
+      "severity": "S2",
+      "confidence": 83,
+      "behavior": [
+        "伪造权限面板",
+        "批量申请权限",
+        "隐藏申请记录",
+        "上传权限清单"
+      ],
+      "indicators": {
+        "permissions": [
+          "QUERY_ALL_PACKAGES",
+          "READ_CONTACTS",
+          "READ_SMS"
+        ],
+        "network": [
+          "permission.fake-sys.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.sys"
+        ]
+      },
+      "detection": "包名匹配 + 伪造权限面板",
+      "impact": "冒充系统设置或安全中心，骗取高权限并长期驻留",
+      "remediation": [
+        "在系统设置中核验应用来源",
+        "卸载该应用",
+        "只从官方应用商店安装系统工具",
+        "检查无障碍与设备管理授权"
+      ],
+      "tags": [
+        "fake-app",
+        "permission-abuse"
+      ],
+      "first_seen": "2026-11-203",
+      "signature": "SHA256:4794e9d10e7b7001…(示例)"
+    },
+    {
+      "id": "VIR-0062",
+      "package": "com.example.sub.silent",
+      "name": "静默订阅扣费",
+      "category": "订阅扣费",
+      "risk": "中危",
+      "score": 72,
+      "desc": "后台代发订购短信，用户未确认即产生包月费用",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "SilentSub",
+      "severity": "S2",
+      "confidence": 86,
+      "behavior": [
+        "读取运营商信息",
+        "代发订购短信",
+        "拦截确认短信",
+        "按月续订"
+      ],
+      "indicators": {
+        "permissions": [
+          "SEND_SMS",
+          "READ_PHONE_STATE",
+          "RECEIVE_SMS"
+        ],
+        "network": [
+          "silent.sub-bill.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.sub"
+        ]
+      },
+      "detection": "包名匹配 + 读取运营商信息",
+      "impact": "静默订购增值服务，话费或账户被持续扣款",
+      "remediation": [
+        "查询运营商增值业务并退订",
+        "卸载应用",
+        "向运营商申诉退款",
+        "关闭短信代扣权限"
+      ],
+      "tags": [
+        "premium-sms",
+        "billing-fraud"
+      ],
+      "first_seen": "2026-11-201",
+      "signature": "SHA256:d65df36d672b31f2…(示例)"
+    },
+    {
+      "id": "VIR-0063",
+      "package": "com.example.sub.trial",
+      "name": "试用期陷阱",
+      "category": "订阅扣费",
+      "risk": "中危",
+      "score": 70,
+      "desc": "以「0 元试用」诱导绑定支付，到期自动高额续费",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "TrialTrap",
+      "severity": "S3",
+      "confidence": 82,
+      "behavior": [
+        "诱导绑定支付",
+        "隐藏续费条款",
+        "到期自动扣款",
+        "取消入口极深"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "POST_NOTIFICATIONS"
+        ],
+        "network": [
+          "trial.sub-bill.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.sub"
+        ]
+      },
+      "detection": "包名匹配 + 诱导绑定支付",
+      "impact": "静默订购增值服务，话费或账户被持续扣款",
+      "remediation": [
+        "查询运营商增值业务并退订",
+        "卸载应用",
+        "向运营商申诉退款",
+        "关闭短信代扣权限"
+      ],
+      "tags": [
+        "billing-fraud",
+        "dark-pattern"
+      ],
+      "first_seen": "2026-11-208",
+      "signature": "SHA256:5501e4b4ec438a52…(示例)"
+    },
+    {
+      "id": "VIR-0064",
+      "package": "com.example.sub.sms",
+      "name": "短信确认扣费",
+      "category": "订阅扣费",
+      "risk": "中危",
+      "score": 73,
+      "desc": "伪装成验证短信，诱导回复确认后开通付费业务",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "SmsBill",
+      "severity": "S2",
+      "confidence": 84,
+      "behavior": [
+        "伪造确认短信",
+        "诱导回复",
+        "开通增值业务",
+        "删除回执"
+      ],
+      "indicators": {
+        "permissions": [
+          "SEND_SMS",
+          "RECEIVE_SMS",
+          "READ_PHONE_STATE"
+        ],
+        "network": [
+          "sms.sub-bill.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.sub"
+        ]
+      },
+      "detection": "包名匹配 + 伪造确认短信",
+      "impact": "静默订购增值服务，话费或账户被持续扣款",
+      "remediation": [
+        "查询运营商增值业务并退订",
+        "卸载应用",
+        "向运营商申诉退款",
+        "关闭短信代扣权限"
+      ],
+      "tags": [
+        "premium-sms",
+        "billing-fraud"
+      ],
+      "first_seen": "2026-11-202",
+      "signature": "SHA256:af7fc21f5363db75…(示例)"
+    },
+    {
+      "id": "VIR-0065",
+      "package": "com.example.a11y.clicker",
+      "name": "无障碍自动点击",
+      "category": "无障碍滥用",
+      "risk": "高危",
+      "score": 86,
+      "desc": "借无障碍服务自动点击授权弹窗，替用户「同意」所有权限",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "A11yClicker",
+      "severity": "S2",
+      "confidence": 90,
+      "behavior": [
+        "申请无障碍",
+        "监听界面变化",
+        "自动点击同意",
+        "隐藏自身入口"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_ACCESSIBILITY_SERVICE",
+          "SYSTEM_ALERT_WINDOW",
+          "INTERNET"
+        ],
+        "network": [
+          "clicker.a11y-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.a11y"
+        ]
+      },
+      "detection": "包名匹配 + 申请无障碍",
+      "impact": "借无障碍权限模拟点击、读取界面内容，绕过安全提示",
+      "remediation": [
+        "在无障碍设置中关闭该服务",
+        "卸载应用",
+        "检查是否被授予其他敏感权限",
+        "重启后复查授权列表"
+      ],
+      "tags": [
+        "a11y-abuse",
+        "auto-click"
+      ],
+      "first_seen": "2026-11-206",
+      "signature": "SHA256:305cd328a96849e3…(示例)"
+    },
+    {
+      "id": "VIR-0066",
+      "package": "com.example.a11y.guard",
+      "name": "无障碍守护绕过",
+      "category": "无障碍滥用",
+      "risk": "高危",
+      "score": 87,
+      "desc": "监听安全软件弹窗并自动关闭，阻止用户卸载",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "A11yBypass",
+      "severity": "S2",
+      "confidence": 89,
+      "behavior": [
+        "监听弹窗",
+        "自动点击取消",
+        "拦截卸载页",
+        "恢复自身进程"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_ACCESSIBILITY_SERVICE",
+          "QUERY_ALL_PACKAGES",
+          "FOREGROUND_SERVICE"
+        ],
+        "network": [
+          "guard.a11y-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.a11y"
+        ]
+      },
+      "detection": "包名匹配 + 监听弹窗",
+      "impact": "借无障碍权限模拟点击、读取界面内容，绕过安全提示",
+      "remediation": [
+        "在无障碍设置中关闭该服务",
+        "卸载应用",
+        "检查是否被授予其他敏感权限",
+        "重启后复查授权列表"
+      ],
+      "tags": [
+        "a11y-abuse",
+        "evasion"
+      ],
+      "first_seen": "2026-11-207",
+      "signature": "SHA256:e11d1ab50fedb1d7…(示例)"
+    },
+    {
+      "id": "VIR-0067",
+      "package": "com.example.a11y.keylog",
+      "name": "无障碍键盘记录",
+      "category": "无障碍滥用",
+      "risk": "极高",
+      "score": 92,
+      "desc": "记录输入框内容与页面文字，形成完整键盘记录",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "A11yKeylog",
+      "severity": "S1",
+      "confidence": 93,
+      "behavior": [
+        "读取界面节点",
+        "记录输入内容",
+        "关联应用名",
+        "批量上传"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_ACCESSIBILITY_SERVICE",
+          "INTERNET",
+          "FOREGROUND_SERVICE"
+        ],
+        "network": [
+          "keylog.a11y-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.a11y"
+        ]
+      },
+      "detection": "包名匹配 + 读取界面节点",
+      "impact": "借无障碍权限模拟点击、读取界面内容，绕过安全提示",
+      "remediation": [
+        "在无障碍设置中关闭该服务",
+        "卸载应用",
+        "检查是否被授予其他敏感权限",
+        "重启后复查授权列表"
+      ],
+      "tags": [
+        "a11y-abuse",
+        "keylogger",
+        "privacy"
+      ],
+      "first_seen": "2026-11-203",
+      "signature": "SHA256:2575447bfbb5ea2e…(示例)"
+    },
+    {
+      "id": "VIR-0068",
+      "package": "com.example.repack.wechat",
+      "name": "微信二次打包",
+      "category": "仿冒应用",
+      "risk": "高危",
+      "score": 88,
+      "desc": "在原版基础上注入模块，窃取聊天内容与登录态",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "RepackWeChat",
+      "severity": "S2",
+      "confidence": 91,
+      "behavior": [
+        "注入额外 dex",
+        "劫持登录流程",
+        "上传会话数据",
+        "保留原功能掩盖"
+      ],
+      "indicators": {
+        "permissions": [
+          "READ_CONTACTS",
+          "READ_SMS",
+          "QUERY_ALL_PACKAGES"
+        ],
+        "network": [
+          "wechat.repack-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.repack"
+        ]
+      },
+      "detection": "包名匹配 + 注入额外 dex",
+      "impact": "二次打包或完全仿冒知名应用，植入后门并窃取登录凭证",
+      "remediation": [
+        "核对官方渠道重新下载",
+        "卸载仿冒版本",
+        "修改对应账号密码",
+        "检查是否已授权支付"
+      ],
+      "tags": [
+        "repack",
+        "im-stealer"
+      ],
+      "first_seen": "2026-11-208",
+      "signature": "SHA256:7d7605c67fe74ac4…(示例)"
+    },
+    {
+      "id": "VIR-0069",
+      "package": "com.example.repack.alipay",
+      "name": "支付宝仿冒",
+      "category": "仿冒应用",
+      "risk": "极高",
+      "score": 90,
+      "desc": "图标与界面完全仿冒，登录即上传账号与支付密码",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "RepackAlipay",
+      "severity": "S1",
+      "confidence": 92,
+      "behavior": [
+        "仿冒官方图标",
+        "伪造登录页",
+        "上传凭证",
+        "显示假余额"
+      ],
+      "indicators": {
+        "permissions": [
+          "CAMERA",
+          "READ_PHONE_STATE",
+          "INTERNET"
+        ],
+        "network": [
+          "alipay.repack-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.repack"
+        ]
+      },
+      "detection": "包名匹配 + 仿冒官方图标",
+      "impact": "二次打包或完全仿冒知名应用，植入后门并窃取登录凭证",
+      "remediation": [
+        "核对官方渠道重新下载",
+        "卸载仿冒版本",
+        "修改对应账号密码",
+        "检查是否已授权支付"
+      ],
+      "tags": [
+        "repack",
+        "phishing",
+        "payment"
+      ],
+      "first_seen": "2026-11-201",
+      "signature": "SHA256:f1fad833ad037391…(示例)"
+    },
+    {
+      "id": "VIR-0070",
+      "package": "com.example.repack.game",
+      "name": "游戏外挂捆绑",
+      "category": "仿冒应用",
+      "risk": "高危",
+      "score": 78,
+      "desc": "以「辅助工具」名义捆绑后门，运行后静默安装其他模块",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "GameMod",
+      "severity": "S2",
+      "confidence": 85,
+      "behavior": [
+        "注入游戏进程",
+        "下载附属模块",
+        "请求无障碍",
+        "后台保活"
+      ],
+      "indicators": {
+        "permissions": [
+          "REQUEST_INSTALL_PACKAGES",
+          "SYSTEM_ALERT_WINDOW",
+          "QUERY_ALL_PACKAGES"
+        ],
+        "network": [
+          "game.repack-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.repack"
+        ]
+      },
+      "detection": "包名匹配 + 注入游戏进程",
+      "impact": "二次打包或完全仿冒知名应用，植入后门并窃取登录凭证",
+      "remediation": [
+        "核对官方渠道重新下载",
+        "卸载仿冒版本",
+        "修改对应账号密码",
+        "检查是否已授权支付"
+      ],
+      "tags": [
+        "repack",
+        "game-cheat",
+        "dropper"
+      ],
+      "first_seen": "2026-11-207",
+      "signature": "SHA256:3e9aa53a6119a37c…(示例)"
+    },
+    {
+      "id": "VIR-0071",
+      "package": "com.example.repack.tool",
+      "name": "工具软件植入",
+      "category": "仿冒应用",
+      "risk": "高危",
+      "score": 76,
+      "desc": "在常用工具里塞入推广与统计 SDK，收集设备与应用列表",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "RepackTool",
+      "severity": "S2",
+      "confidence": 83,
+      "behavior": [
+        "植入推广 SDK",
+        "采集应用列表",
+        "上报设备指纹",
+        "后台拉起广告"
+      ],
+      "indicators": {
+        "permissions": [
+          "QUERY_ALL_PACKAGES",
+          "READ_PHONE_STATE",
+          "INTERNET"
+        ],
+        "network": [
+          "tool.repack-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.repack"
+        ]
+      },
+      "detection": "包名匹配 + 植入推广 SDK",
+      "impact": "二次打包或完全仿冒知名应用，植入后门并窃取登录凭证",
+      "remediation": [
+        "核对官方渠道重新下载",
+        "卸载仿冒版本",
+        "修改对应账号密码",
+        "检查是否已授权支付"
+      ],
+      "tags": [
+        "repack",
+        "sdk",
+        "tracking"
+      ],
+      "first_seen": "2026-11-205",
+      "signature": "SHA256:4fd184e9e086c826…(示例)"
+    },
+    {
+      "id": "VIR-0072",
+      "package": "com.example.fake.vpn",
+      "name": "假 VPN",
+      "category": "假工具",
+      "risk": "中危",
+      "score": 66,
+      "desc": "宣称免费加速，实际把全部流量导向自建代理并记录",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "FakeVpn",
+      "severity": "S3",
+      "confidence": 84,
+      "behavior": [
+        "建立本地 VPN",
+        "转发全部流量",
+        "记录访问域名",
+        "插入广告脚本"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_VPN_SERVICE",
+          "INTERNET",
+          "FOREGROUND_SERVICE"
+        ],
+        "network": [
+          "vpn.tool-ads.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.tool"
+        ]
+      },
+      "detection": "包名匹配 + 建立本地 VPN",
+      "impact": "以 VPN、清理、壁纸等名义收集权限，实际推送广告或窃取数据",
+      "remediation": [
+        "卸载应用",
+        "撤销其已获权限",
+        "改用系统自带或官方工具",
+        "检查通知与悬浮窗"
+      ],
+      "tags": [
+        "fake-app",
+        "proxy",
+        "privacy"
+      ],
+      "first_seen": "2026-11-204",
+      "signature": "SHA256:481e6d558de0a28a…(示例)"
+    },
+    {
+      "id": "VIR-0073",
+      "package": "com.example.fake.cleaner",
+      "name": "假清理加速",
+      "category": "假工具",
+      "risk": "中危",
+      "score": 62,
+      "desc": "扫描结果全部虚构，真实目的是推送广告与安装推广包",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "FakeCleaner",
+      "severity": "S3",
+      "confidence": 82,
+      "behavior": [
+        "伪造缓存数字",
+        "夸大内存占用",
+        "推送广告",
+        "诱导安装"
+      ],
+      "indicators": {
+        "permissions": [
+          "QUERY_ALL_PACKAGES",
+          "SYSTEM_ALERT_WINDOW",
+          "INTERNET"
+        ],
+        "network": [
+          "cleaner.tool-ads.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.tool"
+        ]
+      },
+      "detection": "包名匹配 + 伪造缓存数字",
+      "impact": "以 VPN、清理、壁纸等名义收集权限，实际推送广告或窃取数据",
+      "remediation": [
+        "卸载应用",
+        "撤销其已获权限",
+        "改用系统自带或官方工具",
+        "检查通知与悬浮窗"
+      ],
+      "tags": [
+        "fake-app",
+        "adware",
+        "scareware"
+      ],
+      "first_seen": "2026-11-209",
+      "signature": "SHA256:86403d5843ab3a03…(示例)"
+    },
+    {
+      "id": "VIR-0074",
+      "package": "com.example.fake.wallpaper",
+      "name": "假壁纸应用",
+      "category": "假工具",
+      "risk": "中危",
+      "score": 60,
+      "desc": "壁纸只是幌子，后台常驻拉取广告并申请大量无关权限",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "FakeWall",
+      "severity": "S3",
+      "confidence": 80,
+      "behavior": [
+        "展示壁纸",
+        "后台拉广告",
+        "申请通讯录权限",
+        "静默更新"
+      ],
+      "indicators": {
+        "permissions": [
+          "SET_WALLPAPER",
+          "READ_CONTACTS",
+          "POST_NOTIFICATIONS"
+        ],
+        "network": [
+          "wallpaper.tool-ads.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.tool"
+        ]
+      },
+      "detection": "包名匹配 + 展示壁纸",
+      "impact": "以 VPN、清理、壁纸等名义收集权限，实际推送广告或窃取数据",
+      "remediation": [
+        "卸载应用",
+        "撤销其已获权限",
+        "改用系统自带或官方工具",
+        "检查通知与悬浮窗"
+      ],
+      "tags": [
+        "fake-app",
+        "adware"
+      ],
+      "first_seen": "2026-11-207",
+      "signature": "SHA256:fa8cc99e2052f6a6…(示例)"
+    },
+    {
+      "id": "VIR-0075",
+      "package": "com.example.fake.keyboard",
+      "name": "假输入法",
+      "category": "假工具",
+      "risk": "高危",
+      "score": 85,
+      "desc": "以皮肤与词库为卖点，实际记录全部键入内容",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "FakeIME",
+      "severity": "S2",
+      "confidence": 91,
+      "behavior": [
+        "申请输入法权限",
+        "记录键入内容",
+        "关联应用上下文",
+        "上传明文"
+      ],
+      "indicators": {
+        "permissions": [
+          "BIND_INPUT_METHOD",
+          "RECORD_AUDIO",
+          "INTERNET"
+        ],
+        "network": [
+          "keyboard.tool-ads.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.tool"
+        ]
+      },
+      "detection": "包名匹配 + 申请输入法权限",
+      "impact": "以 VPN、清理、壁纸等名义收集权限，实际推送广告或窃取数据",
+      "remediation": [
+        "卸载应用",
+        "撤销其已获权限",
+        "改用系统自带或官方工具",
+        "检查通知与悬浮窗"
+      ],
+      "tags": [
+        "fake-app",
+        "keylogger",
+        "privacy"
+      ],
+      "first_seen": "2026-11-205",
+      "signature": "SHA256:5f414b79109cb1c9…(示例)"
+    },
+    {
+      "id": "VIR-0076",
+      "package": "com.example.root.exploit",
+      "name": "本地提权利用",
+      "category": "提权利用",
+      "risk": "极高",
+      "score": 94,
+      "desc": "利用内核漏洞提权，获得读写其它应用数据的权限",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "RootExploit",
+      "severity": "S1",
+      "confidence": 93,
+      "behavior": [
+        "探测内核版本",
+        "触发漏洞提权",
+        "挂载系统分区",
+        "安装 SU"
+      ],
+      "indicators": {
+        "permissions": [
+          "REQUEST_INSTALL_PACKAGES",
+          "MOUNT_UNMOUNT_FILESYSTEMS",
+          "RECEIVE_BOOT_COMPLETED"
+        ],
+        "network": [
+          "exploit.exploit-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.root"
+        ]
+      },
+      "detection": "包名匹配 + 探测内核版本",
+      "impact": "利用系统漏洞获取 Root，随后可任意读写其它应用数据",
+      "remediation": [
+        "卸载应用",
+        "检查系统补丁版本",
+        "恢复出厂设置",
+        "避免安装来源不明的系统工具"
+      ],
+      "tags": [
+        "exploit",
+        "root",
+        "privilege-escalation"
+      ],
+      "first_seen": "2026-11-205",
+      "signature": "SHA256:4b152dbdadfd23e0…(示例)"
+    },
+    {
+      "id": "VIR-0077",
+      "package": "com.example.root.su",
+      "name": "恶意 SU 管理",
+      "category": "提权利用",
+      "risk": "极高",
+      "score": 93,
+      "desc": "伪装成授权管理工具，静默给任意应用发放 Root",
+      "advice": "立即卸载并清除数据",
+      "added_at": "2026-11-29",
+      "family": "EvilSU",
+      "severity": "S1",
+      "confidence": 92,
+      "behavior": [
+        "仿冒 SU 弹窗",
+        "自动授权",
+        "隐藏授权记录",
+        "常驻守护"
+      ],
+      "indicators": {
+        "permissions": [
+          "SYSTEM_ALERT_WINDOW",
+          "RECEIVE_BOOT_COMPLETED",
+          "MOUNT_UNMOUNT_FILESYSTEMS"
+        ],
+        "network": [
+          "su.exploit-c2.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.root"
+        ]
+      },
+      "detection": "包名匹配 + 仿冒 SU 弹窗",
+      "impact": "利用系统漏洞获取 Root，随后可任意读写其它应用数据",
+      "remediation": [
+        "卸载应用",
+        "检查系统补丁版本",
+        "恢复出厂设置",
+        "避免安装来源不明的系统工具"
+      ],
+      "tags": [
+        "exploit",
+        "root",
+        "backdoor"
+      ],
+      "first_seen": "2026-11-204",
+      "signature": "SHA256:9506924c309a526e…(示例)"
+    },
+    {
+      "id": "VIR-0078",
+      "package": "com.example.supply.sdk",
+      "name": "恶意广告 SDK",
+      "category": "供应链投毒",
+      "risk": "中危",
+      "score": 71,
+      "desc": "打包进正常应用，静默拉取广告配置并模拟点击",
+      "advice": "建议卸载",
+      "added_at": "2026-11-29",
+      "family": "EvilSDK",
+      "severity": "S2",
+      "confidence": 85,
+      "behavior": [
+        "初始化时拉配置",
+        "后台拉起广告",
+        "模拟点击",
+        "上报设备指纹"
+      ],
+      "indicators": {
+        "permissions": [
+          "INTERNET",
+          "QUERY_ALL_PACKAGES",
+          "WAKE_LOCK"
+        ],
+        "network": [
+          "sdk.sdk-cdn.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.sdk"
+        ]
+      },
+      "detection": "包名匹配 + 初始化时拉配置",
+      "impact": "恶意代码藏身 SDK 或更新通道，随正常应用一起下发",
+      "remediation": [
+        "升级到官方修复版本",
+        "卸载受影响应用",
+        "关注厂商安全公告",
+        "检查网络请求异常"
+      ],
+      "tags": [
+        "supply-chain",
+        "adware",
+        "sdk"
+      ],
+      "first_seen": "2026-11-209",
+      "signature": "SHA256:4d1315dec1326000…(示例)"
+    },
+    {
+      "id": "VIR-0079",
+      "package": "com.example.supply.update",
+      "name": "更新通道劫持",
+      "category": "供应链投毒",
+      "risk": "高危",
+      "score": 83,
+      "desc": "劫持应用自更新地址，下发被篡改的安装包",
+      "advice": "尽快卸载",
+      "added_at": "2026-11-29",
+      "family": "UpdateHijack",
+      "severity": "S2",
+      "confidence": 89,
+      "behavior": [
+        "解析更新地址",
+        "替换下载源",
+        "下发篡改包",
+        "静默安装"
+      ],
+      "indicators": {
+        "permissions": [
+          "REQUEST_INSTALL_PACKAGES",
+          "INTERNET",
+          "FOREGROUND_SERVICE"
+        ],
+        "network": [
+          "update.sdk-cdn.example"
+        ],
+        "file_hints": [
+          "/data/local/tmp/.sdk"
+        ]
+      },
+      "detection": "包名匹配 + 解析更新地址",
+      "impact": "恶意代码藏身 SDK 或更新通道，随正常应用一起下发",
+      "remediation": [
+        "升级到官方修复版本",
+        "卸载受影响应用",
+        "关注厂商安全公告",
+        "检查网络请求异常"
+      ],
+      "tags": [
+        "supply-chain",
+        "update-hijack",
+        "dropper"
+      ],
+      "first_seen": "2026-11-203",
+      "signature": "SHA256:ab5678145f0c3c95…(示例)"
     }
   ],
   "integrity": {
     "algo": "SHA256withRSA",
-    "sig": "T/v9YQVGzJIAdMedRiVKkC9woiM/eXPk7ohIJHaM38doBDkWb5XBIm6oXmbGBhHya1oz+txx3l+QYU5UpxtcbbHeb/p9lTcXet0fe/VMXf+JJK4l+gLkW9ft8Rc6gdCmb0KBhXoq+qSGhG+ccM+Lq6Ken2lEr5ieP6YkOJTmvdWyyuxZZO+1Wawmray47vbTnz5BB4CCrcjQfhrM83LRuLL8ZHlslsGTwXE8Tczbr8gzL0pB4GwSFjCOs8uIHXeHPLfhHtnBnOs1fQaO7yTNTSsNqg2NymwcbTGFTInJzBj+Q8jnqi87QLacCL+GXLze2GQ3AcDIyPFEAmBEw31/Gg=="
+    "sig": "UTv6464bejTiDE/ePZ+SrB9juSP8FaMLjKjxvLsG0hd6B+UKa8f1b2v2t/6CeTxnuNoxBU9Av5WPVD7lVivmvtW6PReHTVeq6Ar8KU7EBuE98cRwVgJNF5HiFqzGFpVI1I8j2D5SbzDvLnCE+cIJqgLUDtPSTWF2kRNZKm1XAU/6MvItDevsTMvcBQchAjcSghrpi9giLbsPB5y+soBTtgYX8cRD65VIGEi+o6TcL6TLqVZMifofC4T19FYX/Q/BShy2iOCbzQ3Svp9As9vXviGiTwIvpOg5kP0A//dQXFjJOXtiGVBugHzYcWT74lW5HOy3pPiQIdoGx7OF1oibdQ=="
   }
 }
